@@ -437,7 +437,7 @@ func TestEveryHeaderIsSentOnce(t *testing.T) {
 }
 
 func TestASecretThatNoHeaderTakesIsRefusedAndNotShown(t *testing.T) {
-	for _, value := range []string{"secret\n", "sec\r\nX-Other: 1", "сecret", "secret\x7f", "secret\x00", "ecret\xff"} {
+	for _, value := range []string{"secret\n", "sec\r\nX-Other: 1", "secrεt", "secret\x7f", "secret\x00", "ecret\xff"} {
 		for field, o := range map[string]*outdoors.Options{"token": {Token: value},
 			"headers": {Headers: map[string]string{"X-Key": value}}} {
 			_, err := outdoors.NewYard("http://x", o)
