@@ -1,0 +1,24 @@
+# The tests, as `make test` runs them, with no network:
+#   docker build -t pdigger-outdoors-sdk-go-test -f Dockerfile.test .
+#   docker run --rm --network none pdigger-outdoors-sdk-go-test
+# The base is Go 1.27.4 (golang:1.27.4-bookworm), pinned by its digest. The SDK needs nothing but the standard library.
+FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea
+
+ENV GOTOOLCHAIN=local \
+    CGO_ENABLED=1 \
+    GOFLAGS=-p=4
+
+WORKDIR /src
+COPY . .
+
+# Compile every package and test once, with the flags of scripts/test.sh, so that the run has them ready. The program that
+# compares the languages is there as `parity`.
+RUN go vet ./... \
+ && go test -race -count=1 -covermode=atomic -coverpkg=./... -run '^$' ./... >/dev/null \
+ && (cd examples && go vet ./... && go test -count=1 -run '^$' ./... >/dev/null) \
+ && (cd tools && go vet ./... && go test -count=1 -run '^$' ./... >/dev/null && go build -o /usr/local/bin/parity ./parity)
+
+# Nothing is fetched when the tests run.
+ENV GOPROXY=off
+
+CMD ["sh", "scripts/test.sh"]

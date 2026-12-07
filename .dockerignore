@@ -1,0 +1,6 @@
+.git
+cover.out
+*.coverprofile
+*.test
+api-reference
+**/.DS_Store

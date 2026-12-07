@@ -1,0 +1,3 @@
+# Lines end with LF everywhere, and the tests compare files byte for byte (golden files, fixtures): no line ends are changed
+# on any system.
+* -text

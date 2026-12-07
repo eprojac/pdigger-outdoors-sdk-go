@@ -1,0 +1,6 @@
+pDigger Outdoors SDK for Go
+Copyright 2026 eprojac
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+This package uses the Go standard library only.
