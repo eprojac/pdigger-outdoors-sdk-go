@@ -144,7 +144,7 @@ func checkCall(t *testing.T, owner reflect.Type, call string, arguments []string
 func callsOf(t testing.TB, table string) map[string][]string {
 	t.Helper()
 	out := map[string][]string{}
-	for _, row := range regexp.MustCompile("(?m)^\\| ([^|]+) \\|").FindAllStringSubmatch(table, -1) {
+	for _, row := range regexp.MustCompile(`(?m)^\| ([^|]+) \|`).FindAllStringSubmatch(table, -1) {
 		for _, call := range regexp.MustCompile("`([\\w.]+)\\(([^`]*)\\)`").FindAllStringSubmatch(row[1], -1) {
 			arguments := []string{}
 			if call[2] != "" {

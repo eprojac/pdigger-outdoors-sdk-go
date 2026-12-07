@@ -121,7 +121,7 @@ func TestAPartOfIt(t *testing.T) {
 	equal(t, "places", ids("places", "id"), "weighbridge")
 	equal(t, "streams", ids("streams", "id"), "cam-a cam-b cam-c")
 	equal(t, "alignments", ids("alignments", "place"), "weighbridge")
-	equal(t, "kinds", strings.Trim(values(rows, "kind"), "visit "), "")
+	equal(t, "kinds", strings.Trim(values(rows, "kind"), "vist "), "")
 	kept, err := opened(t, path).Visits(ctx, &outdoors.VisitsOptions{Kind: "all"})
 	equal(t, "visits", len(must(t, kept, err)) > 3, true)
 	for _, v := range kept {

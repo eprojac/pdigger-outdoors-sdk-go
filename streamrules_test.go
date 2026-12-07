@@ -591,5 +591,7 @@ func TestAUnitThatDoesNotNumberItsLog(t *testing.T) {
 	is(t, "no number", cursor.last == nil, true)
 	m, err := readMessage("visit", map[string]any{"visit": aVisit("v1", map[string]any{"rev": nil})}, nil, nil, nil)
 	is(t, "error", err, nil)
-	is(t, "new", cursor.isNew(m) && cursor.isNew(m), true)
+	first := cursor.isNew(m)
+	second := cursor.isNew(m)
+	is(t, "new", first && second, true)
 }
